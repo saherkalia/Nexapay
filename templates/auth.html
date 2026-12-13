@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Sign in' if mode == 'login' else 'Create account' }}{% endblock %}
+{% block body %}
+<div class="authwrap">
+  <div class="panel authbox">
+    <a class="logo" href="{{ url_for('landing') }}"><svg viewBox="0 0 32 32"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs><path d="M16 2l12 7v14l-12 7L4 23V9z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M11 21V11l10 10V11" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linejoin="round"/></svg>NEXA<b>PAY</b></a>
+    <h2 class="cy">{{ 'AUTHENTICATE' if mode == 'login' else 'NEW MERCHANT' }}</h2>
+    <p class="mut" style="margin:4px 0 20px">{{ 'Access your command deck.' if mode == 'login' else 'Start accepting every payment method in minutes.' }}</p>
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+    <form method="post" autocomplete="on">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if mode == 'register' %}
+        <label class="f"><span>Your name</span><input class="in" name="name" required maxlength="80" autocomplete="name"></label>
+        <label class="f"><span>Business name</span><input class="in" name="business" required maxlength="100" autocomplete="organization"></label>
+      {% endif %}
+      <label class="f"><span>Email</span><input class="in" type="email" name="email" required maxlength="120" autocomplete="email"></label>
+      <label class="f"><span>Password</span><input class="in" type="password" name="password" required {% if mode == 'register' %}minlength="8"{% endif %} autocomplete="{{ 'current-password' if mode == 'login' else 'new-password' }}"></label>
+      <button class="btn pri block" type="submit">{{ 'Sign in' if mode == 'login' else 'Create account' }}</button>
+    </form>
+    <p class="mut" style="margin-top:16px;text-align:center">
+      {% if mode == 'login' %}New here? <a href="{{ url_for('register') }}">Create an account</a>{% else %}Have an account? <a href="{{ url_for('login') }}">Sign in</a>{% endif %}
+    </p>
+    {% if mode == 'login' %}
+    <div class="hint">Demo merchant: <code>{{ demo_email }}</code> / <code>{{ demo_password }}</code>
+      <form method="post" action="{{ url_for('demo_login') }}" style="margin-top:10px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm block" type="submit">One-click demo login</button></form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

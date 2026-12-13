@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}One platform. Every payment.{% endblock %}
+{% block body %}
+<header class="nav-top">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs><path d="M16 2l12 7v14l-12 7L4 23V9z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M11 21V11l10 10V11" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linejoin="round"/></svg>NEXA<b>PAY</b></a>
+  <nav class="links"><a href="#features">Features</a><a href="#ai">AI Engine</a><a href="#how">How it works</a></nav>
+  <span class="sp"></span>
+  <a class="btn sm" href="{{ url_for('login') }}">Sign in</a>
+  <a class="btn sm pri" href="{{ url_for('register') }}">Get started</a>
+</header>
+
+<section class="hero">
+  <span class="eyebrow"><i class="dot"></i> Unified payment orchestration · v1.0</span>
+  <h1><span class="glitch" data-t="ONE PLATFORM.">ONE PLATFORM.</span><br><span class="grad">EVERY PAYMENT.</span></h1>
+  <p>Accept UPI, credit &amp; debit cards, net banking, wallets and Pay&nbsp;Later from a single dashboard.
+     No juggling gateway accounts. An AI brain routes each payment down the best rail, blocks fraud before it lands, and forecasts your revenue.</p>
+  <div class="cta">
+    <form method="post" action="{{ url_for('demo_login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn pri lg" type="submit">▶ Launch live demo</button>
+    </form>
+    <a class="btn lg" href="{{ url_for('register') }}">Create merchant account</a>
+  </div>
+  <div class="methods-strip" aria-label="Supported payment methods">
+    <span>UPI</span><span>CREDIT CARD</span><span>DEBIT CARD</span><span>NET BANKING</span><span>WALLETS</span><span>PAY LATER</span>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="panel"><b data-count="6">0</b><span>Payment methods</span></div>
+  <div class="panel"><b data-count="15">0</b><span>Rails orchestrated</span></div>
+  <div class="panel"><b data-count="4">0</b><span>AI engines</span></div>
+  <div class="panel"><b data-count="1">0</b><span>Integration</span></div>
+</section>
+
+<section class="section" id="features">
+  <h2><span class="grad">ONE INTEGRATION. TOTAL COVERAGE.</span></h2>
+  <p class="lead">Everything a product business needs to collect money, in a single control room.</p>
+  <div class="feat">
+    <div class="panel"><div class="ic">₹</div><h3>UNIFIED CHECKOUT</h3><p>A hosted, mobile-first checkout with every method on one page. Share a pay link or call the REST API.</p></div>
+    <div class="panel"><div class="ic">⚡</div><h3>LIVE COMMAND DECK</h3><p>Real-time volume, success rates, method mix, rail health and a streaming transaction feed.</p></div>
+    <div class="panel"><div class="ic">⛨</div><h3>RISK SHIELD</h3><p>Explainable fraud scoring with step-up verification for risky payments and instant blocking of attacks.</p></div>
+    <div class="panel"><div class="ic">⇄</div><h3>REFUNDS &amp; EXPORTS</h3><p>Full or partial refunds in one click, searchable history, and CSV export for your accountant.</p></div>
+    <div class="panel"><div class="ic">⌁</div><h3>WEBHOOKS &amp; API</h3><p>Signed webhooks and a clean REST API so your store, app or ERP stays in sync.</p></div>
+    <div class="panel"><div class="ic">✦</div><h3>CONNECTOR LAYER</h3><p>Pluggable provider adapters: add or swap acquirers without touching your integration.</p></div>
+  </div>
+</section>
+
+<section class="section" id="ai">
+  <h2><span class="grad">AN AI BRAIN FOR YOUR MONEY</span></h2>
+  <p class="lead">Four engines running on every transaction, live.</p>
+  <div class="feat">
+    <div class="panel mag"><div class="ic">◎</div><h3>SMART ROUTING</h3><p>Thompson-sampling bandit picks the rail that maximises expected net revenue. When a provider degrades, traffic shifts in minutes.</p></div>
+    <div class="panel mag"><div class="ic">☢</div><h3>FRAUD SCORING</h3><p>Velocity, amount, identity and behaviour signals combined into a 0-100 score, with every factor explained.</p></div>
+    <div class="panel mag"><div class="ic">≋</div><h3>FORECAST &amp; ANOMALIES</h3><p>Seasonal-trend forecasting with confidence bands, plus automatic detection of revenue spikes and dips.</p></div>
+  </div>
+  <div class="feat" style="grid-template-columns:1fr;margin-top:18px">
+    <div class="panel mag"><div class="ic">✧</div><h3>NEXA COPILOT</h3><p>Ask “why are payments failing?” or “forecast next week” in plain English and get answers from your own data. Optionally powered by Claude.</p></div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <h2><span class="grad">HOW A PAYMENT FLOWS</span></h2>
+  <p class="lead">From click to settlement in under a second.</p>
+  <div class="flow">
+    <div class="panel"><h3>CHECKOUT</h3><p>Customer picks UPI, card, bank or wallet on one hosted page.</p></div>
+    <div class="panel"><h3>RISK SCAN</h3><p>The risk engine scores the payment and challenges or blocks if needed.</p></div>
+    <div class="panel"><h3>SMART ROUTE</h3><p>The AI router chooses the healthiest, cheapest rail for that method.</p></div>
+    <div class="panel"><h3>SETTLE</h3><p>You get a webhook, a receipt and a live dashboard update.</p></div>
+  </div>
+</section>
+
+<footer class="footer">NEXAPAY · Demo project built with Flask · Payment rails in this build are simulated sandbox providers.</footer>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/landing.js') }}"></script>{% endblock %}

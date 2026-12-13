@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Pay {{ link.business_name }}{% endblock %}
+{% block body %}
+<div class="co" id="co" data-link="{{ link.id }}" data-amount="{{ link.amount }}">
+  <aside class="panel order">
+    <div class="biz">{{ link.business_name }}</div>
+    <h1>{{ link.title }}</h1>
+    <p class="mut" style="margin:0">{{ link.description }}</p>
+    <div class="amt">{{ link.amount|inr }}</div>
+    <div class="secure">
+      <div><span class="cy">⛨</span> AI risk shield checks every payment</div>
+      <div><span class="cy">⇄</span> Smart routing picks the best rail</div>
+      <div><span class="cy">🔒</span> Card details are never stored</div>
+    </div>
+    <details class="sandbox"><summary>Sandbox test data</summary>
+      <p style="margin:10px 0 0">This is a simulated environment — no real money moves. Click to fill:</p>
+      <div class="chips">
+        <button class="chip" type="button" data-fill="card-ok">Card: success</button>
+        <button class="chip" type="button" data-fill="card-otp">Card: OTP flow</button>
+        <button class="chip" type="button" data-fill="card-decline">Card: declined</button>
+        <button class="chip" type="button" data-fill="upi-ok">UPI: success</button>
+        <button class="chip" type="button" data-fill="upi-fail">UPI: fail</button>
+      </div>
+      <p style="margin:10px 0 0">OTP code for step-up verification: <code class="cy">123456</code></p>
+    </details>
+  </aside>
+
+  <section class="panel" id="payPanel" style="position:relative">
+    <h3 class="ph"><i class="dot"></i> Pay securely</h3>
+    <div class="mtabs" id="tabs">
+      <button class="mtab on" data-m="upi">UPI</button><button class="mtab" data-m="credit_card">Credit Card</button>
+      <button class="mtab" data-m="debit_card">Debit Card</button><button class="mtab" data-m="netbanking">Net Banking</button>
+      <button class="mtab" data-m="wallet">Wallet</button><button class="mtab" data-m="bnpl">Pay Later</button>
+    </div>
+    <form id="payForm" novalidate>
+      <div class="two">
+        <label class="f"><span>Full name</span><input class="in" name="name" autocomplete="name" maxlength="80" required></label>
+        <label class="f"><span>Email</span><input class="in" name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      </div>
+
+      <div data-pane="upi">
+        <label class="f"><span>UPI ID</span><input class="in" name="vpa" placeholder="yourname@bank" autocapitalize="off" autocomplete="off"></label>
+      </div>
+      <div data-pane="credit_card debit_card" class="hide">
+        <label class="f"><span>Card number</span><input class="in mono" name="number" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="off" maxlength="23"></label>
+        <div class="two">
+          <label class="f"><span>Expiry</span><input class="in mono" name="expiry" placeholder="MM/YY" inputmode="numeric" autocomplete="off" maxlength="5"></label>
+          <label class="f"><span>CVV</span><input class="in mono" name="cvv" type="password" inputmode="numeric" placeholder="•••" autocomplete="off" maxlength="4"></label>
+        </div>
+        <label class="f"><span>Name on card</span><input class="in" name="holder" autocomplete="off" maxlength="60"></label>
+      </div>
+      <div data-pane="netbanking" class="hide">
+        <label class="f"><span>Select your bank</span><select class="in" name="bank"><option value="">Choose…</option>{% for b in netbanks %}<option>{{ b }}</option>{% endfor %}</select></label>
+      </div>
+      <div data-pane="wallet" class="hide">
+        <div class="two">
+          <label class="f"><span>Wallet</span><select class="in" name="wallet">{% for w in wallets %}<option>{{ w }}</option>{% endfor %}</select></label>
+          <label class="f"><span>Mobile</span><input class="in mono" name="wmobile" inputmode="numeric" maxlength="10" placeholder="10-digit number"></label>
+        </div>
+      </div>
+      <div data-pane="bnpl" class="hide">
+        <div class="two">
+          <label class="f"><span>Provider</span><select class="in" name="provider">{% for b in bnpl %}<option>{{ b }}</option>{% endfor %}</select></label>
+          <label class="f"><span>Mobile</span><input class="in mono" name="bmobile" inputmode="numeric" maxlength="10" placeholder="10-digit number"></label>
+        </div>
+      </div>
+
+      <div class="err hide" id="formErr"></div>
+      <button class="btn pri block lg" type="submit" id="payBtn">Pay {{ link.amount|inr }}</button>
+    </form>
+
+    <div class="overlay hide" id="ovProcessing"><div class="spinner"></div><div style="font:700 15px var(--f-d);letter-spacing:.2em">PROCESSING</div><div class="steps" id="steps"></div></div>
+    <div class="overlay hide" id="ovOtp">
+      <div style="font:700 15px var(--f-d);letter-spacing:.2em" class="am">STEP-UP VERIFICATION</div>
+      <p class="mut" style="margin:0;max-width:300px">Our risk engine requested an extra check. Enter the 6-digit code.<br><small>(sandbox code: <b class="cy">123456</b>)</small></p>
+      <input class="in otp" id="otpIn" inputmode="numeric" maxlength="6" placeholder="••••••" style="max-width:290px" autocomplete="one-time-code">
+      <div class="err hide" id="otpErr" style="max-width:290px"></div>
+      <button class="btn pri" id="otpBtn" type="button">Verify &amp; pay</button>
+    </div>
+    <div class="overlay hide" id="ovResult"></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/checkout.js') }}"></script>{% endblock %}

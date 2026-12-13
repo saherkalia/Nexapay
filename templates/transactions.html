@@ -1,0 +1,31 @@
+{% extends "app.html" %}
+{% block title %}Transactions{% endblock %}
+{% block crumb %}Trans<em>actions</em>{% endblock %}
+{% block content %}
+<div class="panel">
+  <div class="row wrap" style="margin-bottom:16px">
+    <input class="in" id="q" placeholder="Search id, email, name, instrument…" style="max-width:320px">
+    <div class="row wrap" id="statusChips">
+      <button class="chip on" data-v="">All</button><button class="chip" data-v="success">Success</button>
+      <button class="chip" data-v="failed">Failed</button><button class="chip" data-v="blocked">Blocked</button>
+      <button class="chip" data-v="pending">Pending</button><button class="chip" data-v="refunded">Refunded</button>
+    </div>
+    <select class="in" id="method" style="max-width:170px"><option value="">All methods</option>
+      {% for k, v in METHODS.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+    <select class="in" id="days" style="max-width:150px"><option value="">All time</option><option value="1">Last 24h</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+    <span class="sp"></span>
+    <a class="btn sm" id="exportBtn" href="{{ url_for('export_csv') }}">⭳ Export CSV</a>
+  </div>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Time (IST)</th><th>Customer</th><th>Method</th><th>Rail</th><th class="right">Amount</th><th>Risk</th><th>Status</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
+  </table></div>
+  <div class="pager"><span id="pinfo"></span><button class="btn sm" id="prev">‹ Prev</button><button class="btn sm" id="next">Next ›</button></div>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+<script src="{{ url_for('static', filename='js/transactions.js') }}"></script>
+{% endblock %}

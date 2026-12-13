@@ -1,0 +1,47 @@
+{% extends "app.html" %}
+{% block title %}Developers{% endblock %}
+{% block crumb %}Develop<em>ers</em>{% endblock %}
+{% block content %}
+<div class="grid">
+  <div class="panel c6">
+    <h3 class="ph"><i class="dot"></i> API credentials</h3>
+    <label class="f"><span>Secret API key</span></label>
+    <div class="keybox"><code id="apiKey" data-key="{{ g.merchant.api_key }}">••••••••••••••••••••••••••••</code>
+      <button class="btn sm" id="revealBtn" type="button">Reveal</button><button class="btn sm" id="copyKey" type="button">Copy</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn sm danger" id="rotateBtn" type="button">Rotate key</button><span class="mut" style="font-size:13px">Old key stops working immediately.</span></div>
+    <label class="f" style="margin-top:26px"><span>Webhook endpoint</span>
+      <input class="in" id="webhookUrl" type="url" placeholder="https://your-site.com/hooks/nexapay" value="{{ g.merchant.webhook_url }}"></label>
+    <div class="row"><button class="btn sm pri" id="saveHook" type="button">Save endpoint</button>
+      <span class="mut" style="font-size:13px">Signed with HMAC-SHA256 · secret <code class="cy">{{ g.merchant.webhook_secret[:10] }}…</code></span></div>
+    <h3 class="ph" style="margin-top:30px"><i class="dot"></i> Recent webhook events</h3>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th>Event</th><th>Txn</th><th>Status</th><th>When (IST)</th></tr></thead><tbody>
+      {% for e in events %}<tr style="cursor:default"><td class="mono">{{ e.event }}</td><td class="mono mut">{{ (e.txn_id or '')[:14] }}</td>
+        <td><span class="badge {{ 'b-success' if e.status == 'delivered' else ('b-failed' if e.status == 'failed' else 'b-pending') }}">{{ e.status }}</span></td><td class="mut">{{ e.created_at|ist }}</td></tr>
+      {% else %}<tr><td colspan="4" class="empty">No events yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+
+  <div class="panel c6">
+    <h3 class="ph"><i class="dot"></i> REST API quickstart</h3>
+    <p class="mut" style="margin-top:0">Amounts are integers in <b>paise</b> (₹1 = 100). Authenticate with <code>Authorization: Bearer &lt;key&gt;</code>.</p>
+    <div class="mut" style="font:600 12px var(--f-b);letter-spacing:.16em;margin:16px 0 6px">CREATE A PAYMENT LINK</div>
+    <div class="codeblock">curl -X POST {{ base_url }}/api/v1/payment_links \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Pro Plan","amount":149900}'</div>
+    <div class="mut" style="font:600 12px var(--f-b);letter-spacing:.16em;margin:16px 0 6px">LIST TRANSACTIONS</div>
+    <div class="codeblock">curl "{{ base_url }}/api/v1/transactions?limit=5&amp;status=success" \
+  -H "Authorization: Bearer YOUR_KEY"</div>
+    <div class="mut" style="font:600 12px var(--f-b);letter-spacing:.16em;margin:16px 0 6px">VERIFY A WEBHOOK (PYTHON)</div>
+    <div class="codeblock">t, v1 = [p.split("=")[1] for p in header.split(",")]
+expected = hmac.new(SECRET, f"{t}.{body}".encode(),
+                    hashlib.sha256).hexdigest()
+ok = hmac.compare_digest(expected, v1)</div>
+    <p class="mut" style="font-size:14px;margin-top:14px">Events: <code>payment.success</code> · <code>payment.failed</code> · <code>payment.blocked</code> · <code>refund.created</code></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

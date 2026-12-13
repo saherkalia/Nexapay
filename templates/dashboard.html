@@ -1,0 +1,57 @@
+{% extends "app.html" %}
+{% block title %}Command Deck{% endblock %}
+{% block crumb %}Command <em>Deck</em>{% endblock %}
+{% block content %}
+<div class="row wrap" style="margin-bottom:18px">
+  <div class="seg" id="range"><button data-d="7">7D</button><button data-d="30" class="on">30D</button><button data-d="90">90D</button></div>
+  <span class="sp"></span>
+  <label class="check" style="margin:0"><input type="checkbox" id="auto"> AUTO-PILOT TRAFFIC</label>
+  <button class="btn sm" id="simBtn">⚡ Simulate traffic</button>
+  <a class="btn sm" href="{{ url_for('links_page') }}">＋ New pay link</a>
+</div>
+
+<div class="grid">
+  <div class="panel kpi c3"><div class="lab">Gross volume</div><div class="val" id="k-gross">—</div><div class="delta" id="d-gross">&nbsp;</div><i class="bar"></i></div>
+  <div class="panel kpi c3"><div class="lab">Successful payments</div><div class="val" id="k-ok">—</div><div class="delta" id="d-ok">&nbsp;</div><i class="bar"></i></div>
+  <div class="panel kpi c3"><div class="lab">Success rate</div><div class="val" id="k-rate">—</div><div class="delta" id="d-rate">&nbsp;</div><i class="bar"></i></div>
+  <div class="panel kpi c3 mag"><div class="lab">AI value created</div><div class="val" id="k-ai">—</div><div class="delta mut" id="d-ai">routing uplift + fraud blocked</div><i class="bar"></i></div>
+
+  <div class="panel c8">
+    <h3 class="ph"><i class="dot"></i> Revenue trajectory <span class="sub" id="fcSub"></span><span class="sp"></span>
+      <span class="legend"><span><i style="background:#00e5ff"></i>ACTUAL</span><span><i style="background:#ff2bd6"></i>AI FORECAST</span></span></h3>
+    <div class="chartbox"><canvas id="revChart"></canvas></div>
+  </div>
+  <div class="panel c4">
+    <h3 class="ph"><i class="dot"></i> Payment mix</h3>
+    <div class="donutwrap"><canvas id="mixChart"></canvas><div class="mixlist" id="mixList"></div></div>
+  </div>
+
+  <div class="panel c5">
+    <h3 class="ph"><i class="dot"></i> Live transaction stream <span class="sp"></span><span class="sub" id="todayLine"></span></h3>
+    <div class="stream" id="stream"></div>
+  </div>
+  <div class="panel c7 mag">
+    <h3 class="ph" style="color:var(--mag)"><i class="dot" style="background:var(--mag);box-shadow:0 0 10px var(--mag)"></i> Neural insights</h3>
+    <div id="insights"><div class="empty">Analysing your data…</div></div>
+  </div>
+
+  <div class="panel c7">
+    <h3 class="ph"><i class="dot"></i> AI routing matrix <span class="sub">live rail health · last 7 days</span></h3>
+    <div id="rails"></div>
+  </div>
+  <div class="panel c5">
+    <h3 class="ph"><i class="dot"></i> Failure radar</h3>
+    <div id="fails"></div>
+  </div>
+
+  <div class="panel c12">
+    <h3 class="ph"><i class="dot"></i> Demand heatmap <span class="sub">successful payments by weekday × hour (IST)</span></h3>
+    <div class="heatbox"><canvas id="heat"></canvas></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

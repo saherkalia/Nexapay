@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block body %}
+<div class="errpage"><div>
+  <h1 class="grad">{{ code }}</h1>
+  <p class="mut" style="font-size:20px;margin:10px 0 28px">{{ msg }}</p>
+  <a class="btn pri" href="{{ url_for('landing') }}">Return to base</a>
+</div></div>
+{% endblock %}

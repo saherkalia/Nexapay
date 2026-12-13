@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Receipt{% endblock %}
+{% block body %}
+<div class="rcpt">
+  <div class="panel" style="text-align:center">
+    <div class="bigcheck {{ '' if t.status == 'success' else 'bad' }}" style="margin:6px auto 14px">{{ '✓' if t.status == 'success' else '✕' }}</div>
+    <h2 style="font-size:18px;letter-spacing:.16em">{{ 'PAYMENT SUCCESSFUL' if t.status == 'success' else ('PAYMENT PENDING' if t.status == 'pending' else 'PAYMENT UNSUCCESSFUL') }}</h2>
+    <div style="font:900 38px var(--f-d);margin:14px 0;text-shadow:0 0 22px rgba(0,229,255,.5)">{{ t.amount|inr }}</div>
+    <dl class="kv" style="text-align:left">
+      <dt>Merchant</dt><dd>{{ t.business_name }}</dd>
+      <dt>Reference</dt><dd class="mono">{{ t.id }}</dd>
+      <dt>Method</dt><dd>{{ METHODS.get(t.method, t.method) }} · {{ t.instrument }}</dd>
+      <dt>Date (IST)</dt><dd>{{ t.created_at|ist }}</dd>
+      {% if t.status != 'success' and t.fail_reason %}<dt>Reason</dt><dd class="rd">{{ t.fail_reason }}</dd>{% endif %}
+    </dl>
+    <div class="row" style="justify-content:center"><button class="btn sm" id="printBtn" type="button">Print receipt</button></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/receipt.js') }}"></script>{% endblock %}

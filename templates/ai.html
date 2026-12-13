@@ -1,0 +1,51 @@
+{% extends "app.html" %}
+{% block title %}AI Lab{% endblock %}
+{% block crumb %}AI <em>Lab</em>{% endblock %}
+{% block content %}
+<div class="grid">
+  <div class="panel mag c7">
+    <h3 class="ph" style="color:var(--mag)"><i class="dot" style="background:var(--mag);box-shadow:0 0 10px var(--mag)"></i> Nexa Copilot
+      <span class="sub">{{ 'powered by Claude' if llm else 'local analytics engine · set ANTHROPIC_API_KEY for Claude mode' }}</span></h3>
+    <div class="chat">
+      <div class="msgs" id="msgs">
+        <div class="msg a">Hi, I'm your payments copilot. Ask me about revenue, failures, fraud, rails, customers or forecasts.</div>
+      </div>
+      <div class="sugg" id="sugg">{% for s in suggestions %}<button class="chip" type="button">{{ s }}</button>{% endfor %}</div>
+      <form class="chatin" id="chatForm"><input class="in" id="chatIn" maxlength="500" placeholder="Ask anything about your payments…" autocomplete="off"><button class="btn pri" type="submit">Send</button></form>
+    </div>
+  </div>
+
+  <div class="panel c5">
+    <h3 class="ph"><i class="dot"></i> Risk lab <span class="sub">tune a hypothetical payment</span></h3>
+    <div class="row" style="gap:18px;align-items:flex-start">
+      <div class="ring low" id="ring"><span id="ringNum">0</span></div>
+      <div style="flex:1"><div class="mut" style="font:600 12px var(--f-b);letter-spacing:.16em">DECISION</div><div id="decision" style="font:700 20px var(--f-d)">—</div><div class="mut" id="decisionSub" style="font-size:14px"></div></div>
+    </div>
+    <div class="row wrap" style="margin:14px 0 4px;gap:6px"><button class="chip" data-p="normal">Normal UPI order</button><button class="chip" data-p="testing">Card-testing bot</button><button class="chip" data-p="whale">3 AM whale order</button></div>
+    <form id="lab">
+      <label class="f" style="margin:10px 0 0"><span>Method</span><select class="in" name="method">{% for k, v in METHODS.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+      <div class="slider"><span>Amount (₹)</span><input type="range" name="amount" min="50" max="300000" step="50" value="2500"><output></output></div>
+      <div class="slider"><span>Hour (IST)</span><input type="range" name="hour" min="0" max="23" value="14"><output></output></div>
+      <div class="slider"><span>Retries / 10 min</span><input type="range" name="email_10m" min="0" max="10" value="0"><output></output></div>
+      <div class="slider"><span>IP hits / 10 min</span><input type="range" name="ip_10m" min="0" max="12" value="0"><output></output></div>
+      <div class="slider"><span>Emails per IP</span><input type="range" name="ip_emails_1h" min="0" max="8" value="1"><output></output></div>
+      <div class="slider"><span>Failures / hour</span><input type="range" name="fails_1h" min="0" max="8" value="0"><output></output></div>
+      <div class="slider"><span>Past purchases</span><input type="range" name="prior_success" min="0" max="8" value="0"><output></output></div>
+      <label class="check"><input type="checkbox" name="disposable"> Disposable email domain</label>
+    </form>
+    <div id="factors"></div>
+  </div>
+
+  <div class="panel c12">
+    <h3 class="ph"><i class="dot"></i> Revenue forecast &amp; anomaly detection <span class="sub" id="fcInfo"></span><span class="sp"></span>
+      <span class="seg" id="hz"><button data-h="14" class="on">14D</button><button data-h="30">30D</button></span></h3>
+    <div class="chartbox"><canvas id="fcChart"></canvas></div>
+    <div class="row wrap" id="fcStats" style="gap:26px;margin-top:14px"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "app.html" %}
+{% block title %}Pay Links{% endblock %}
+{% block crumb %}Pay <em>Links</em>{% endblock %}
+{% block content %}
+<div class="grid">
+  <div class="panel c4">
+    <h3 class="ph"><i class="dot"></i> Forge a payment link</h3>
+    <form id="linkForm">
+      <label class="f"><span>Title</span><input class="in" name="title" maxlength="80" placeholder="e.g. Premium Plan" required></label>
+      <label class="f"><span>Amount (₹)</span><input class="in" name="amount" type="number" min="1" max="1000000" step="0.01" placeholder="1499" required></label>
+      <label class="f"><span>Description</span><input class="in" name="description" maxlength="200" placeholder="Optional"></label>
+      <button class="btn pri block" type="submit">Generate link</button>
+    </form>
+    <p class="mut" style="font-size:14px;margin:14px 0 0">Every link opens the unified checkout: UPI, cards, net banking, wallets and Pay Later on a single page.</p>
+  </div>
+  <div class="panel c8">
+    <h3 class="ph"><i class="dot"></i> Your links <span class="sub">{{ links|length }} total</span></h3>
+    <div class="tblwrap"><table class="tbl" id="linkTable">
+      <thead><tr><th>Title</th><th class="right">Price</th><th class="right">Sales</th><th class="right">Revenue</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for l in links %}
+        <tr style="cursor:default" data-id="{{ l.id }}">
+          <td>{{ l.title }}<br><small class="mut mono">{{ l.id }}</small></td>
+          <td class="n">{{ l.amount|inr0 }}</td><td class="n">{{ l.sales }}</td><td class="n">{{ l.revenue|inr0 }}</td>
+          <td><span class="badge {{ 'b-success' if l.active else 'b-pending' }}" data-status>{{ 'live' if l.active else 'paused' }}</span></td>
+          <td class="right" style="white-space:nowrap">
+            <button class="btn sm" data-copy="{{ request.url_root }}pay/{{ l.id }}">Copy</button>
+            <a class="btn sm" href="{{ url_for('checkout', link_id=l.id) }}" target="_blank" rel="noopener">Open</a>
+            <button class="btn sm danger" data-toggle="{{ l.id }}">{{ 'Pause' if l.active else 'Resume' }}</button>
+          </td>
+        </tr>
+      {% else %}<tr><td colspan="6" class="empty">No links yet — forge your first one.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+<script src="{{ url_for('static', filename='js/links.js') }}"></script>
+{% endblock %}
